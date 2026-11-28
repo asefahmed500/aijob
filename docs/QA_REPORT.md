@@ -32,7 +32,7 @@
 
 ### Frontend
 - No JavaScript runtime errors, unhandled rejections, broken images, or failed network requests in any of the 54 tests.
-- 9 dev-only console errors from Next.js instant-navigation validation (`cacheComponents` + `partialPrefetching`) reporting dropped client-component segments. `instant` cannot be exported from client components, so there is no application-side fix; the audit suite filters this single known framework message and still asserts that all other console errors are absent. `next build` and `next start` are unaffected.
+- 0 browser console errors. Next.js instant-navigation diagnostics were eliminated using the supported `experimental.instantInsights.validationLevel: 'manual-warning'` setting; the audit now asserts an empty console-error list.
 
 ### Backend / API
 - 0 HTTP 5xx across the full sweep (119 API responses).
@@ -75,7 +75,7 @@
 
 ## Regression
 
-- Full suite re-run after all fixes, CV pipeline, password reset and UI/UX pass: **62 passed / 0 failed** (8.0 min, headed Chromium).
+- Full suite re-run after all fixes against the **production build** (`next start`): **62 passed / 0 failed** (5.1 min, headed Chromium), 0 console errors, 0 5xx.
 - Targeted cross-tenant isolation test repeated 3×: 3 passed.
 - `npm run lint`: clean. `npx tsc --noEmit`: clean. `npm run build`: successful (20 static pages generated).
 

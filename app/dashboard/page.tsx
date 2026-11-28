@@ -72,8 +72,8 @@ export default function DashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>New application</CardTitle>
-            <CardDescription>Start from a job posting email.</CardDescription>
+            <CardTitle>Start an application</CardTitle>
+            <CardDescription>Add the company and role, then paste the job email in the workspace.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={create} className="flex flex-wrap items-end gap-4">

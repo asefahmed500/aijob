@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
+import { ArrowRight, Check } from "lucide-react";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -28,6 +29,7 @@ export default function WorkspacePage({ params }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [activeTab, setActiveTab] = useState("emails");
 
   const refresh = useCallback(async (applicationId: string) => {
     try {
@@ -93,6 +95,14 @@ export default function WorkspacePage({ params }: Props) {
     URL.revokeObjectURL(url);
   }
 
+  const steps = [
+    { key: "emails", label: "Add email", done: emails.length > 0 },
+    { key: "evidence", label: "Approve evidence", done: evidence.some((item) => item.approved) },
+    { key: "letter", label: "Generate letter", done: Boolean(letter) },
+    { key: "export", label: "Export", done: false },
+  ];
+  const nextStep = steps.find((step) => !step.done);
+
   if (!id) return <main className="flex flex-1 items-center justify-center">Loading…</main>;
 
   return (
@@ -118,7 +128,26 @@ export default function WorkspacePage({ params }: Props) {
         {status ? <Alert><AlertTitle>Working</AlertTitle><AlertDescription>{status}</AlertDescription></Alert> : null}
         {error ? <Alert variant="destructive"><AlertTitle>Error</AlertTitle><AlertDescription>{error}</AlertDescription></Alert> : null}
 
-        <Tabs defaultValue="emails">
+        <Card>
+          <CardContent className="flex flex-wrap items-center gap-3 py-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Your progress</span>
+            {steps.map((step, index) => (
+              <Badge key={step.key} variant={step.done ? "default" : "outline"} className="gap-1.5">
+                {step.done ? <Check className="size-3" /> : <span className="text-[10px]">{index + 1}</span>}
+                {step.label}
+              </Badge>
+            ))}
+            {nextStep ? (
+              <Button size="sm" className="ml-auto" onClick={() => setActiveTab(nextStep.key)}>
+                Continue <ArrowRight data-icon="inline-end" />
+              </Button>
+            ) : (
+              <Badge variant="secondary" className="ml-auto">All steps ready</Badge>
+            )}
+          </CardContent>
+        </Card>
+
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList>
             <TabsTrigger value="emails">1. Emails</TabsTrigger>
             <TabsTrigger value="evidence">2. Evidence</TabsTrigger>

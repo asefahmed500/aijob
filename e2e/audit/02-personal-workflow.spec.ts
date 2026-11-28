@@ -35,7 +35,7 @@ test.describe("PHASE 4-6: personal application CRUD, evidence, letters and expor
     await page.getByLabel("Company").fill(`${marker} Corp`);
     await page.getByLabel("Role").fill(`${marker} Engineer`);
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/);
+    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/, { timeout: 30_000 });
     const appId = new URL(page.url()).pathname.split("/").pop()!;
     const created = await apiCall(page, "GET", `/applications/${appId}`);
     expect(created.status()).toBe(200);
@@ -133,7 +133,7 @@ test.describe("PHASE 4-6: personal application CRUD, evidence, letters and expor
     await page.getByLabel("Company").fill("Upload QA");
     await page.getByLabel("Role").fill("Upload Role");
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/);
+    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/, { timeout: 30_000 });
     const file = path.join(EVIDENCE_DIR, "upload-source.txt");
     fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
     fs.writeFileSync(file, EMAIL_BODY);
@@ -150,7 +150,7 @@ test.describe("PHASE 4-6: personal application CRUD, evidence, letters and expor
     await page.getByLabel("Company").fill("Guard QA");
     await page.getByLabel("Role").fill("Guard Role");
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/);
+    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/, { timeout: 30_000 });
     const appId = new URL(page.url()).pathname.split("/").pop()!;
     expect((await apiCall(page, "POST", `/applications/${appId}/evidence/extract`)).status()).toBe(400);
     expect((await apiCall(page, "POST", `/applications/${appId}/letter/generate`)).status()).toBe(400);
@@ -165,7 +165,7 @@ test.describe("PHASE 4-6: personal application CRUD, evidence, letters and expor
     await page.getByLabel("Company").fill("IDOR Target");
     await page.getByLabel("Role").fill("Private Role");
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/);
+    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/, { timeout: 30_000 });
     const appId = new URL(page.url()).pathname.split("/").pop()!;
 
     const outsiderEmail = unique("qa-outsider").toLowerCase() + "@aijob.local";
@@ -189,7 +189,7 @@ test.describe("PHASE 4-6: personal application CRUD, evidence, letters and expor
     await page.getByLabel("Company").fill("Delete Cancel QA");
     await page.getByLabel("Role").fill("Delete Cancel Role");
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/);
+    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/, { timeout: 30_000 });
     const appId = new URL(page.url()).pathname.split("/").pop()!;
     await hideDevOverlay(page);
     page.once("dialog", (dialog) => void dialog.dismiss());

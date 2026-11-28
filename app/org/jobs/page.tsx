@@ -295,8 +295,8 @@ export default function JobsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Draft a job post with AI</CardTitle>
-            <CardDescription>Describe the role in a few lines; the draft is filled into the form below for review.</CardDescription>
+            <CardTitle>Draft a job post (optional)</CardTitle>
+            <CardDescription>Describe the role in a few lines to fill the form below, or skip this and write your own.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={draft} className="flex flex-col gap-4">

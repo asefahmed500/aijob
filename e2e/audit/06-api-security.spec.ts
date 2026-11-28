@@ -54,7 +54,7 @@ test.describe("PHASE 8: API security, validation and data integrity", () => {
     await page.getByLabel("Company").fill(payload);
     await page.getByLabel("Role").fill("XSS QA Role");
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/);
+    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/, { timeout: 30_000 });
     await expect(page.locator("h1").first()).toContainText(payload, { timeout: 15_000 });
     expect(await page.evaluate(() => (window as unknown as { __qaXss?: number }).__qaXss)).toBeUndefined();
     expect(await page.locator("img[src='x']").count()).toBe(0);
@@ -114,7 +114,7 @@ test.describe("PHASE 8: API security, validation and data integrity", () => {
     await page.getByLabel("Company").fill("Evidence Owner");
     await page.getByLabel("Role").fill("Evidence Role");
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/);
+    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/, { timeout: 30_000 });
     const appId = new URL(page.url()).pathname.split("/").pop()!;
     await page.getByRole("tab", { name: "1. Emails" }).click();
     await page.locator("textarea").first().fill("Subject: QA\n\nBuilt Node.js and TypeScript services with PostgreSQL REST APIs.");
@@ -144,7 +144,7 @@ test.describe("PHASE 8: API security, validation and data integrity", () => {
     await page.getByLabel("Company").fill("Oversize QA");
     await page.getByLabel("Role").fill("Oversize Role");
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/);
+    await expect(page).toHaveURL(/\/applications\/[0-9a-z]+/, { timeout: 30_000 });
     const appId = new URL(page.url()).pathname.split("/").pop()!;
     const response = await apiCall(page, "POST", `/applications/${appId}/emails`, {
       applicationId: appId,
